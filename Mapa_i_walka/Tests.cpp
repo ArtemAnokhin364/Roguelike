@@ -1,4 +1,5 @@
 #include "Tests.h"
+#include "MonsterLibrary.h"
 
 #include <iostream>
 #include <string>
@@ -136,6 +137,17 @@ void run_combat_tests_and_reports() {
     std::cout << run_combat_benchmark("Kowal vs Zla Zjawa", kowal, zjawa, 500, 30);
     std::cout << run_combat_benchmark("Zielarka vs Zla Zjawa", zielarka, zjawa, 500, 30);
     std::cout << run_combat_benchmark("Kleryk vs Zla Zjawa", kleryk, zjawa, 500, 30);
+
+    Entity starter_hero{ "Bohater", '@', 100, 100, 12, 12, 2 };
+
+    for (int tier = 1; tier <= 5; ++tier) {
+        auto group = MonsterLibrary::get_by_level(tier);
+        for (const auto& entry : group) {
+            std::string label = "[CR " + std::to_string(tier) + "] " +
+                starter_hero.name + " vs " + entry.stats.name;
+            std::cout << run_combat_benchmark(label, starter_hero, entry.stats, 500, 30);
+        }
+    }
 }
 
 // Prezentacja możliwości klasy Mapa w testach automatycznych
